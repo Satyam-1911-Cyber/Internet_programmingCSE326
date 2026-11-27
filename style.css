@@ -1,0 +1,62 @@
+/* ===== UNIT III: CSS ===== */
+/* CSS Variables (light + dark) */
+:root{
+  --bg:#faf6ef; --card:#ffffff; --text:#2f2a24; --accent:#5c7f5a; --accent2:#e9efe2; --border:#ddd5c8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#1d1b18; --card:#2a2723; --text:#f0ebe3; --accent:#8fb78c; --accent2:#33402f; --border:#4a453e;}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--text);line-height:1.6}
+h1,h2{font-weight:normal}
+section{padding:2rem 1rem;max-width:1000px;margin:auto}
+
+/* Header: Flexbox */
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  padding:1rem;background:var(--accent2);position:sticky;top:0}
+.logo{font-size:1.4rem;color:var(--accent)}
+nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+nav a{color:var(--text);text-decoration:none}
+nav a:hover{color:var(--accent)}                 /* pseudo-class */
+
+/* Hero */
+.hero{text-align:center}
+.hero svg{width:120px;animation:float 3s ease-in-out infinite}   /* animation */
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* Filter buttons */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1rem}
+.filters button{padding:.5rem 1rem;border:1px solid var(--accent);background:none;color:var(--text);
+  border-radius:20px;cursor:pointer;transition:.3s}                 /* transition */
+.filters button:hover,.filters button.active{background:var(--accent);color:#fff}
+
+/* Product grid: CSS Grid */
+#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;transition:transform .3s}
+.card:hover{transform:translateY(-5px)}
+.card h3{margin:.3rem 0}
+.tag{font-size:.8rem;background:var(--accent2);padding:.1rem .6rem;border-radius:10px}
+.card button{margin-top:.5rem;padding:.4rem 1rem;background:var(--accent);color:#fff;border:0;border-radius:5px;cursor:pointer}
+.card::before{content:"🌿 ";}                   /* pseudo-element */
+
+/* Table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:.5rem;text-align:left}
+tr:nth-child(even){background:var(--accent2)}   /* pseudo-class */
+
+/* Form styling */
+form{display:grid;gap:.8rem;max-width:450px}
+input,select,textarea{padding:.5rem;border:1px solid var(--border);border-radius:5px;font:inherit;background:var(--card);color:var(--text)}
+input[type="email"]:focus,input[type="text"]:focus{outline:2px solid var(--accent)}   /* attribute selector */
+input:invalid:not(:placeholder-shown){border-color:crimson}
+form button{padding:.6rem;background:var(--accent);color:#fff;border:0;border-radius:5px;cursor:pointer}
+#msg{color:var(--accent)}
+
+/* Media */
+video,iframe,audio{max-width:100%}
+footer{text-align:center;padding:1rem;background:var(--accent2)}
+
+/* Responsive Web Design */
+@media (max-width:600px){ header{flex-direction:column} nav ul{gap:.6rem} }

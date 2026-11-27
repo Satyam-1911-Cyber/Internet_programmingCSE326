@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Handmade cold-process, palm-oil-free, cruelty-free soaps for sensitive skin and eczema.">
+<title>Pure Lather – Artisanal Cold-Process Soaps</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== UNIT II: Semantic HTML ===== -->
+<header>
+  <div class="logo">🧼 Pure Lather</div>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#ingredients">Ingredients</a></li>
+      <li><a href="#media">Learn</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>🛒 <span id="cartCount">0</span> (₹<span id="cartTotal">0</span>)</li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <!-- SVG graphic -->
+    <svg viewBox="0 0 100 100" role="img" aria-label="Soap bar illustration">
+      <rect x="10" y="30" width="80" height="45" rx="12" fill="#5c7f5a"/>
+      <circle cx="30" cy="20" r="8" fill="none" stroke="#5c7f5a" stroke-width="2"/>
+      <circle cx="55" cy="12" r="5" fill="none" stroke="#5c7f5a" stroke-width="2"/>
+    </svg>
+    <h1>Gentle Soap for Sensitive Skin</h1>
+    <p>Handmade cold-process soaps and botanical body care.<br>
+       <strong>Natural</strong> · <em>Cruelty-free</em> · Palm-oil-free</p>
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" width="1" height="1">
+  </section>
+
+  <!-- Catalog with filters -->
+  <section id="shop">
+    <h2>Our Soap Catalog</h2>
+    <div class="filters" role="group" aria-label="Skin concern filters">
+      <button class="active" data-concern="All">All</button>
+      <button data-concern="Dry Skin">Dry Skin</button>
+      <button data-concern="Acne Prone">Acne Prone</button>
+      <button data-concern="Sensitive Eczema">Sensitive Eczema</button>
+      <button data-concern="Exfoliating Scrub">Exfoliating Scrub</button>
+    </div>
+    <div id="products"></div>
+  </section>
+
+  <!-- Table -->
+  <section id="ingredients">
+    <h2>Key Ingredients</h2>
+    <div class="scroll">
+    <table>
+      <caption>What goes into our soaps</caption>
+      <thead><tr><th scope="col">Ingredient</th><th scope="col">Benefit</th><th scope="col">Best for</th></tr></thead>
+      <tbody>
+        <tr><td>Shea butter</td><td>Deep moisture</td><td>Dry skin</td></tr>
+        <tr><td>Colloidal oatmeal</td><td>Soothes itching</td><td>Eczema</td></tr>
+        <tr><td>Tea tree oil</td><td>Antibacterial</td><td>Acne</td></tr>
+        <tr><td>Coffee grounds</td><td>Gentle scrub</td><td>Exfoliation</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- Multimedia -->
+  <section id="media">
+    <h2>Learn More</h2>
+    <h3>How cold-process soap is made</h3>
+    <video controls width="400" poster="poster.png"><source src="soap.mp4" type="video/mp4">Your browser does not support video.</video>
+    <h3>Relaxing spa music</h3>
+    <audio controls><source src="spa.mp3" type="audio/mpeg">Your browser does not support audio.</audio>
+    <h3>Our workshop (iframe)</h3>
+    <iframe src="workshop.html" title="Workshop info" width="100%" height="170"></iframe>
+    <p>Read more on <a href="https://en.wikipedia.org/wiki/Soap" target="_blank" rel="noopener">how soap works</a>.</p>
+    <ul><li>Always patch-test first</li><li>Store soap on a draining dish</li></ul>
+  </section>
+
+  <!-- Form -->
+  <section id="contact">
+    <h2>Get a Skin-Care Recommendation</h2>
+    <form id="contactForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Your name" required minlength="2">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+      <label for="concern">Skin concern</label>
+      <select id="concern" required>
+        <option value="">-- choose --</option>
+        <option>Dry Skin</option><option>Acne Prone</option>
+        <option>Sensitive Eczema</option><option>Exfoliating Scrub</option>
+      </select>
+      <label for="note">Notes</label>
+      <textarea id="note" rows="3"></textarea>
+      <button type="submit">Send</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer><small>© 2026 Pure Lather · Handmade with care</small></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
